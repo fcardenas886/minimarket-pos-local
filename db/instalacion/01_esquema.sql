@@ -1,6 +1,6 @@
 -- Esquema limpio de Minimarket POS Local (solo estructura, sin datos).
 -- Generado desde la base de desarrollo; lo usa configurar.php en equipos nuevos.
--- Incluye todas las migraciones de db/migrations hasta la 0013.
+-- Incluye todas las migraciones de db/migrations hasta la 0017.
 
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -463,6 +463,7 @@ CREATE TABLE `productos` (
   `CodigoBarras` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
   `Nombre` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
   `Descripcion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
+  `Imagen` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
   `CategoriaID` int NOT NULL,
   `UnidadMedida` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL DEFAULT 'UNIDAD',
   `Stock` decimal(10,3) NOT NULL DEFAULT '0.000',

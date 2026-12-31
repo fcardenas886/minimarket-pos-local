@@ -43,7 +43,7 @@
         <?php foreach ($proveedores as $pr): ?>
           <tr>
             <td><code><?= $pr['RutCuerpo'] . '-' . $pr['RutDv'] ?></code></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($pr['RazonSocial']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($pr['RazonSocial']) ?></td>
             <td><?= htmlspecialchars($pr['Giro'] ?: 'Distribuidora General') ?></td>
             <td><?= htmlspecialchars($pr['Telefono'] ?: '-') ?></td>
             <td><?= htmlspecialchars($pr['Email'] ?: '-') ?></td>

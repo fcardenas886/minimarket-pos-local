@@ -32,7 +32,7 @@
       <?php foreach ($notasPendientes as $np): ?>
         <tr>
           <td>#<?= $np['NotaPedidoID'] ?></td>
-          <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($np['Proveedor']) ?></td>
+          <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($np['Proveedor']) ?></td>
           <td style="font-size: 0.85rem; color: var(--text-muted);"><?= htmlspecialchars($np['Items'] ?: '') ?></td>
           <td>
             <button onclick="recibirNotaPedido(<?= $np['NotaPedidoID'] ?>)" class="btn btn-primary" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;">
@@ -70,7 +70,7 @@
           <tr>
             <td>#<?= $c['CompraID'] ?></td>
             <td><?= date('d/m/Y H:i', strtotime($c['FechaCompra'])) ?></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($c['Proveedor']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($c['Proveedor']) ?></td>
             <td><?= htmlspecialchars($c['NumeroDocumento'] ?: 'Sin N° Doc') ?></td>
             <td style="font-size: 0.85rem; color: var(--text-muted);"><?= htmlspecialchars($c['Items'] ?: 'Detalle de compra') ?></td>
             <td style="font-weight: 700; color: var(--success);"><?= formatCLP($c['MontoTotal']) ?></td>
@@ -161,8 +161,8 @@
       <!-- Totales y Acciones -->
       <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-dark); padding-top: 1.25rem;">
         <div style="display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
-          <div>Neto: <strong id="lblNeto" style="color: #fff;">$0</strong></div>
-          <div>IVA (19%): <strong id="lblIva" style="color: #fff;">$0</strong></div>
+          <div>Neto: <strong id="lblNeto" style="color: var(--text-main);">$0</strong></div>
+          <div>IVA (19%): <strong id="lblIva" style="color: var(--text-main);">$0</strong></div>
           <div style="font-size: 1rem; color: var(--success); font-weight: bold;">TOTAL: <span id="lblTotal">$0</span></div>
         </div>
         <div style="display: flex; gap: 0.75rem;">
@@ -345,7 +345,7 @@ function renderGrillaFase1() {
     total += item.subtotal;
     html += `
       <tr>
-        <td style="font-weight: 600; color: #fff;">${escapeHtml(item.nombre)}</td>
+        <td style="font-weight: 600; color: var(--text-main);">${escapeHtml(item.nombre)}</td>
         <td style="text-align: right;">
           <input type="number" step="0.001" min="0.001" value="${item.cantidad}" class="form-control"
                  style="width: 75px; text-align: right; padding: 0.25rem; font-size: 0.85rem;"
@@ -482,7 +482,7 @@ function cargarGrillaFase2() {
 
     html += `
       <tr data-pid="${prod.ProductoID}" data-costo="${prod.CostoCompra}">
-        <td style="font-weight: 600; color: #fff;">${escapeHtml(prod.Nombre)}</td>
+        <td style="font-weight: 600; color: var(--text-main);">${escapeHtml(prod.Nombre)}</td>
         <td style="text-align: right; font-weight: bold;">${fmt(prod.CostoCompra)}</td>
         <td style="text-align: right; color: var(--text-muted);">${fmt(prod.PrecioVentaActual)}</td>
         <td style="text-align: right;">

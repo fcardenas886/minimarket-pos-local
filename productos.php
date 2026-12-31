@@ -36,7 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (empty($error)) {
             if (!empty($nombre) && $precioVenta >= 0) {
+                $fotoNueva = null;
                 try {
+                    if (foto_producto_subida($_FILES['foto'] ?? null)) $fotoNueva = foto_producto_guardar($_FILES['foto']);
                     if ($id) {
                         $stmt = $pdo->prepare("
                             UPDATE productos
@@ -78,8 +80,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             ':plu' => $codigoPLU
                         ]);
                     }
+                    $idFoto = $id ?: (int)$pdo->lastInsertId();
+                    if ($fotoNueva || !empty($_POST['quitar_foto'])) {
+                        $stmt = $pdo->prepare('SELECT Imagen FROM productos WHERE ProductoID = ?');
+                        $stmt->execute([$idFoto]);
+                        $fotoAnterior = $stmt->fetchColumn() ?: null;
+                        $pdo->prepare('UPDATE productos SET Imagen = ? WHERE ProductoID = ?')->execute([$fotoNueva, $idFoto]);
+                        foto_producto_borrar($fotoAnterior);
+                    }
                     $message = 'Producto guardado exitosamente.';
                 } catch (Exception $e) {
+                    foto_producto_borrar($fotoNueva); // no dejar el archivo huérfano
                     $error = 'Error al guardar el producto: ' . $e->getMessage();
                 }
             } else {

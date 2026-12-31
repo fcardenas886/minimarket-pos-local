@@ -658,7 +658,7 @@ function renderProductosGrid() {
 
   const formatStockLabel = (p, prefix = '', suffix = '') => {
     if (p.ControlaStock !== undefined && parseInt(p.ControlaStock) === 0) return 'Sin límite';
-    return `${prefix}${p.Stock}${suffix}`;
+    return `${prefix}${(parseFloat(p.Stock) || 0).toLocaleString('es-CL', { maximumFractionDigits: 3 })}${suffix}`;
   };
 
   if (disenoGridActual === 'compacto') {
@@ -674,9 +674,10 @@ function renderProductosGrid() {
     `).join('');
   } else {
     grid.innerHTML = productosCache.map(p => `
-      <div class="product-card" onclick="agregarAlCarritoId(${p.ProductoID})">
-        <div class="product-name">${escapeHtml(p.Nombre)}</div>
-        <div style="font-size: 0.75rem; color: var(--text-muted);">${p.CodigoBarras ? '#' + p.CodigoBarras : (p.CodigoPLU ? 'PLU #' + p.CodigoPLU : 'Sin código')}</div>
+      <div class="product-card product-card--foto" onclick="agregarAlCarritoId(${p.ProductoID})">
+        ${fotoProducto(p, 'foto-prod--tarjeta')}
+        <div class="product-name" title="${escapeHtml(p.Nombre)}">${escapeHtml(p.Nombre)}</div>
+        <div class="product-sku">${p.CodigoBarras ? '#' + p.CodigoBarras : (p.CodigoPLU ? 'PLU #' + p.CodigoPLU : 'Sin código')}</div>
         <div class="product-meta">
           <div class="product-price">$${formatNumber(p.PrecioVenta)}</div>
           <div class="product-stock">${formatStockLabel(p, 'Stock: ', '')}</div>
@@ -789,6 +790,8 @@ function agregarAlCarrito(producto, cantidad = 1, factor = 1, precioPack = null,
       descPack: descPack,
       esPromoPack: esPromoPack,
       EsPesable: producto.EsPesable,
+      Imagen: producto.Imagen || null,
+      CategoriaID: producto.CategoriaID,
       PromocionID: factor <= 1 ? (producto.PromocionID || null) : null,
       PromoTipo: factor <= 1 ? (producto.PromoTipo || null) : null,
       PromoCantMin: factor <= 1 ? (parseFloat(producto.PromoCantMin) || 0) : 0,
@@ -925,8 +928,11 @@ function renderCart() {
         return `
           <div class="cart-item">
             <div class="cart-item__main">
-              <div class="cart-item__name">${escapeHtml(item.Nombre)}</div>
-              <div class="cart-item__unit">$${formatNumber(item.PrecioVenta)} c/u ${promoBadgeHtml}</div>
+              ${fotoProducto(item, 'foto-prod--mini')}
+              <div>
+                <div class="cart-item__name">${escapeHtml(item.Nombre)}</div>
+                <div class="cart-item__unit">$${formatNumber(item.PrecioVenta)} c/u ${promoBadgeHtml}</div>
+              </div>
             </div>
 
             <div class="cart-item__actions">
@@ -983,7 +989,7 @@ function renderCart() {
             <td class="item-num" style="text-align: center;">${idx + 1}</td>
             <td class="item-sku">${sku}</td>
             <td>
-              <div class="item-desc">${escapeHtml(item.Nombre)} ${esPesableBadge}</div>
+              <div class="item-desc item-desc--foto">${fotoProducto(item, 'foto-prod--mini')}<span>${escapeHtml(item.Nombre)} ${esPesableBadge}</span></div>
             </td>
             <td class="item-price">$${formatNumber(item.PrecioVenta)}</td>
             <td style="text-align: center;">
@@ -1420,6 +1426,8 @@ async function cargarCotizacion(id) {
     cart = data.detalles.map(d => ({
       ProductoID: d.ProductoID,
       Nombre: d.Nombre,
+      Imagen: d.Imagen || null,
+      CategoriaID: d.CategoriaID,
       PrecioVenta: parseInt(d.PrecioUnitario),
       Stock: parseFloat(d.Stock),
       ControlaStock: (d.ControlaStock !== undefined && d.ControlaStock !== null) ? (parseInt(d.ControlaStock) === 1) : true,

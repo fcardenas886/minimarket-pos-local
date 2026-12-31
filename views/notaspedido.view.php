@@ -42,7 +42,7 @@
           <tr>
             <td>#<?= $np['NotaPedidoID'] ?><?= $np['NotaPedidoOrigenID'] ? ' <span style="font-size:0.75rem; color: var(--text-muted);">(de #'.$np['NotaPedidoOrigenID'].')</span>' : '' ?></td>
             <td><?= date('d/m/Y H:i', strtotime($np['FechaPedido'])) ?></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($np['Proveedor']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($np['Proveedor']) ?></td>
             <td><?= htmlspecialchars($np['NumeroDocumento'] ?: 'Sin N° Doc') ?></td>
             <td style="font-size: 0.85rem; color: var(--text-muted);"><?= htmlspecialchars($np['Items'] ?: '') ?></td>
             <td>
@@ -80,7 +80,7 @@
           <tr>
             <td>#<?= $np['NotaPedidoID'] ?></td>
             <td><?= date('d/m/Y H:i', strtotime($np['FechaPedido'])) ?></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($np['Proveedor']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($np['Proveedor']) ?></td>
             <td style="font-size: 0.85rem; color: var(--text-muted);"><?= htmlspecialchars($np['Items'] ?: '') ?></td>
             <td><span class="badge <?= $np['Estado'] === 'Recibida' ? 'badge-success' : 'badge-danger' ?>"><?= htmlspecialchars($np['Estado']) ?></span></td>
             <td>
@@ -207,7 +207,7 @@ async function verDetalleNotaPedido(id) {
 
     let html = `
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; background: rgba(0,0,0,0.2); padding: 0.85rem; border-radius: 8px;">
-        <div><span style="color: var(--text-muted); font-size: 0.75rem;">PROVEEDOR</span><br><strong style="color:#fff;">${escapeHtmlNP(np.proveedor)}</strong></div>
+        <div><span style="color: var(--text-muted); font-size: 0.75rem;">PROVEEDOR</span><br><strong style="color: var(--text-main);">${escapeHtmlNP(np.proveedor)}</strong></div>
         <div><span style="color: var(--text-muted); font-size: 0.75rem;">ESTADO</span><br><span class="badge ${badgeClase}">${np.estado}</span></div>
         <div><span style="color: var(--text-muted); font-size: 0.75rem;">FECHA</span><br>${np.fecha}</div>
         <div><span style="color: var(--text-muted); font-size: 0.75rem;">N° DOCUMENTO</span><br>${np.numero_documento || 'Sin N° Doc'}</div>
@@ -229,7 +229,7 @@ async function verDetalleNotaPedido(id) {
         <tbody>
           ${data.detalles.map(d => `
             <tr>
-              <td style="font-weight:600; color:#fff;">${escapeHtmlNP(d.nombre)}</td>
+              <td style="font-weight:600; color: var(--text-main);">${escapeHtmlNP(d.nombre)}</td>
               <td style="text-align:right;">${d.cantidad_pedida}</td>
               <td style="text-align:right;">$${new Intl.NumberFormat('es-CL').format(d.costo_acordado)}</td>
               <td style="text-align:right; font-weight:bold; color: var(--success);">$${new Intl.NumberFormat('es-CL').format(Math.round(d.cantidad_pedida * d.costo_acordado))}</td>
@@ -333,7 +333,7 @@ function renderGrillaNotaPedido() {
     total += subtotal;
     return `
       <tr>
-        <td style="font-weight: 600; color: #fff;">${item.nombre}</td>
+        <td style="font-weight: 600; color: var(--text-main);">${item.nombre}</td>
         <td style="text-align: right;">${item.cantidad}</td>
         <td style="text-align: right;">${fmtNP(item.costo_acordado)}</td>
         <td style="text-align: right; font-weight: bold; color: var(--success);">${fmtNP(subtotal)}</td>

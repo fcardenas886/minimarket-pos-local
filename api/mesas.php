@@ -154,7 +154,7 @@ try {
     if ($action === 'productos') {
         exigirGarzonOCaja();
         $productos = $pdo->query("
-            SELECT p.ProductoID, p.Nombre, p.PrecioVenta, COALESCE(c.Nombre, 'Otros') AS Categoria
+            SELECT p.ProductoID, p.Nombre, p.Imagen, p.PrecioVenta, COALESCE(c.Nombre, 'Otros') AS Categoria
             FROM productos p LEFT JOIN categorias c ON c.CategoriaID = p.CategoriaID
             WHERE p.Activo = TRUE AND p.PrecioVenta > 0
             ORDER BY Categoria, p.Nombre
@@ -252,11 +252,11 @@ try {
         if (!$ped) responder(['success' => false, 'error' => 'La cuenta ya fue cobrada o no existe.'], 404);
         // Agrupar por producto para el carrito de la caja.
         $st = $pdo->prepare("
-            SELECT p.ProductoID, p.Nombre, p.CodigoBarras, p.PrecioVenta, p.Stock, p.ControlaStock, p.EsPesable, p.CategoriaID,
+            SELECT p.ProductoID, p.Nombre, p.CodigoBarras, p.PrecioVenta, p.Stock, p.ControlaStock, p.EsPesable, p.CategoriaID, p.Imagen,
                    SUM(d.Cantidad) AS Cantidad
             FROM mesapedidosdetalle d JOIN productos p ON p.ProductoID = d.ProductoID
             WHERE d.PedidoID = :p AND d.Anulado = 0
-            GROUP BY p.ProductoID, p.Nombre, p.CodigoBarras, p.PrecioVenta, p.Stock, p.ControlaStock, p.EsPesable, p.CategoriaID
+            GROUP BY p.ProductoID, p.Nombre, p.CodigoBarras, p.PrecioVenta, p.Stock, p.ControlaStock, p.EsPesable, p.CategoriaID, p.Imagen
             ORDER BY MIN(d.DetalleID)
         ");
         $st->execute([':p' => $pedidoID]);

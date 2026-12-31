@@ -43,7 +43,7 @@
           <tr>
             <td>#<?= $k['KardexID'] ?></td>
             <td><?= date('d/m/Y H:i', strtotime($k['FechaMovimiento'])) ?></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($k['ProductoName']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($k['ProductoName']) ?></td>
             <td>
               <span class="badge <?= in_array($k['TipoTransaccion'], ['COMPRA', 'INICIAL', 'AJUSTE_ENTRADA', 'ANULACION_VENTA']) ? 'badge-success' : 'badge-danger' ?>">
                 <?= $k['TipoTransaccion'] ?>
@@ -51,7 +51,7 @@
             </td>
             <td style="color: var(--success); font-weight: bold;"><?= $k['CantidadEntrada'] > 0 ? '+' . $k['CantidadEntrada'] : '-' ?></td>
             <td style="color: var(--danger); font-weight: bold;"><?= $k['CantidadSalida'] > 0 ? '-' . $k['CantidadSalida'] : '-' ?></td>
-            <td style="font-weight: 700; color: #fff;"><?= $k['StockSaldo'] ?></td>
+            <td style="font-weight: 700; color: var(--text-main);"><?= $k['StockSaldo'] ?></td>
             <td><?= formatCLP($k['ValorUnitario']) ?></td>
           </tr>
         <?php endforeach; ?>

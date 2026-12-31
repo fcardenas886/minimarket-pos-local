@@ -400,7 +400,7 @@
                 </span>
               </td>
               <td>
-                <div style="font-weight: 700; color: #fff;"><?= htmlspecialchars($rp['Nombre']) ?></div>
+                <div style="font-weight: 700; color: var(--text-main);"><?= htmlspecialchars($rp['Nombre']) ?></div>
                 <small style="color: var(--text-muted); font-family: monospace; font-size: 0.75rem;">
                   <?= $rp['CodigoBarras'] ? '#' . $rp['CodigoBarras'] : 'Sin código' ?>
                 </small>
@@ -697,7 +697,7 @@
             ?>
             <tr>
               <td>
-                <strong style="color: #fff;"><?= htmlspecialchars($c['Cajero']) ?></strong>
+                <strong style="color: var(--text-main);"><?= htmlspecialchars($c['Cajero']) ?></strong>
                 <small style="display: block; color: var(--text-muted);">@<?= htmlspecialchars($c['Usuario']) ?></small>
               </td>
               <td><span class="badge badge-secondary"><?= htmlspecialchars($c['Rol']) ?></span></td>
@@ -837,7 +837,7 @@
               $margen = $row['TotalVentas'] > 0 ? round(($row['UtilidadEstimada'] / $row['TotalVentas']) * 100, 1) : 0;
             ?>
             <tr>
-              <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($row['Producto']) ?></td>
+              <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($row['Producto']) ?></td>
               <td><?= htmlspecialchars($row['Categoria'] ?: 'General') ?></td>
               <td style="text-align: center;"><strong><?= $row['CantidadVendida'] ?></strong> u</td>
               <td style="text-align: right; font-family: monospace;"><?= formatCLP($row['TotalVentas']) ?></td>

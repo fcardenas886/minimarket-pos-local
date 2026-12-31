@@ -56,7 +56,7 @@
               <?= $proveedorText ?>
             </td>
             <td><code><?= htmlspecialchars($aj['DocReferencia'] ?: '-') ?></code></td>
-            <td style="font-size: 0.85rem; color: #fff; font-weight: 500; line-height: 1.4; word-wrap: break-word; white-space: normal;">
+            <td style="font-size: 0.85rem; color: var(--text-main); font-weight: 500; line-height: 1.4; word-wrap: break-word; white-space: normal;">
               <?= htmlspecialchars($aj['DetallesProductos'] ?: 'Sin productos') ?>
             </td>
             <td style="color: var(--text-muted); font-size: 0.85rem;"><?= htmlspecialchars($aj['Motivo']) ?></td>
@@ -262,7 +262,7 @@ function renderItemsAjuste() {
     
     return `
       <tr style="border-bottom: 1px solid var(--border-dark);">
-        <td style="padding: 0.65rem 1rem; font-weight: 600; color: #fff;">${item.nombre}</td>
+        <td style="padding: 0.65rem 1rem; font-weight: 600; color: var(--text-main);">${item.nombre}</td>
         <td style="padding: 0.65rem 1rem;"><span style="${badgeStyle}">${item.tipo_movimiento}</span></td>
         <td style="padding: 0.65rem 1rem; text-align: right; font-weight: bold; font-family: monospace;">${item.cantidad}</td>
         <td style="padding: 0.65rem 1rem; text-align: center;">

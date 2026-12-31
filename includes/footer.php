@@ -6,7 +6,6 @@
     <a href="acerca.php" style="color: var(--primary); font-weight: 600; text-decoration: none; margin-left: 0.25rem;" title="Ver evolución del sistema y notas de versiones">
       <?= APP_VERSION ?> · Acerca de y Novedades
     </a>
-    — Operando en Laragon (PHP + MySQL)
   </p>
 </footer>
 

@@ -50,7 +50,7 @@
         <?php foreach ($clientes as $cl): ?>
           <tr>
             <td><code><?= $cl['RutCuerpo'] ? $cl['RutCuerpo'] . '-' . $cl['RutDv'] : 'S/R' ?></code></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($cl['Nombre']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($cl['Nombre']) ?></td>
             <td><?= htmlspecialchars($cl['Telefono'] ?: '-') ?></td>
             <td style="font-weight: 700; color: <?= ($cl['SaldoDeudor'] ?? 0) > 0 ? 'var(--danger)' : 'var(--text-muted)' ?>;">
               <?= formatCLP($cl['SaldoDeudor'] ?? 0) ?>
@@ -200,7 +200,7 @@
           <tr>
             <td>#<?= $ab['AbonoID'] ?></td>
             <td><?= date('d/m/Y H:i:s', strtotime($ab['FechaAbono'])) ?></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($ab['ClienteNombre']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($ab['ClienteNombre']) ?></td>
             <td><?= $ab['VentaID'] ? 'Venta #' . $ab['VentaID'] : '<span style="color: var(--text-muted);">General</span>' ?></td>
             <td><span class="badge badge-success"><?= htmlspecialchars($ab['MetodoPago']) ?></span></td>
             <td style="font-weight: 700; color: var(--success);"><?= formatCLP($ab['Monto']) ?></td>
@@ -238,7 +238,7 @@ async function verCuentaCliente(id) {
         <tr>
           <td><strong>#${d.venta_id}</strong></td>
           <td>${d.fecha}</td>
-          <td style="font-weight: 700; color: #fff;">$${new Intl.NumberFormat('es-CL').format(d.credito)}</td>
+          <td style="font-weight: 700; color: var(--text-main);">$${new Intl.NumberFormat('es-CL').format(d.credito)}</td>
           <td style="font-weight: 700; color: var(--danger);">$${new Intl.NumberFormat('es-CL').format(d.pendiente)}</td>
           <td><span class="badge ${badgeEstado[d.estado]}">${d.estado}</span></td>
         </tr>
@@ -276,7 +276,7 @@ function cerrarCuentaModal() {
 <div id="cuentaModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center;">
   <div style="background: var(--card-bg); border: 1px solid var(--border-dark); border-radius: 16px; width: 680px; max-width: 95%; padding: 1.75rem; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.75rem;">
-      <h2 style="font-size: 1.25rem; font-weight: 700; color: #818cf8;">Estado de Cuenta: <span id="cuentaClienteNombre" style="color: #fff;"></span></h2>
+      <h2 style="font-size: 1.25rem; font-weight: 700; color: #818cf8;">Estado de Cuenta: <span id="cuentaClienteNombre" style="color: var(--text-main);"></span></h2>
       <button onclick="cerrarCuentaModal()" class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 1.2rem; line-height: 1;">&times;</button>
     </div>
 

@@ -52,12 +52,12 @@
             } else { // MULTIBUY
                 $tipoLabel = 'Volumen / Pack';
                 $badgeClass = 'badge-warning';
-                $detalleHtml = 'Llevar <strong style="color: #fff;">' . number_format($pr['CantidadMinima'], 0) . '</strong> por <strong style="color: var(--success);">' . formatCLP($pr['PrecioOferta']) . '</strong>';
+                $detalleHtml = 'Llevar <strong style="color: var(--text-main);">' . number_format($pr['CantidadMinima'], 0) . '</strong> por <strong style="color: var(--success);">' . formatCLP($pr['PrecioOferta']) . '</strong>';
             }
           ?>
           <tr>
             <td>#<?= $pr['PromocionID'] ?></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($pr['ProductoName']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($pr['ProductoName']) ?></td>
             <td><span class="badge <?= $badgeClass ?>"><?= $tipoLabel ?></span></td>
             <td><?= $detalleHtml ?></td>
             <td style="font-size: 0.85rem; color: var(--text-muted);"><?= date('d/m/Y', strtotime($pr['FechaInicio'])) ?> al <?= date('d/m/Y', strtotime($pr['FechaFin'])) ?></td>

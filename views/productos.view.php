@@ -62,14 +62,17 @@
         <?php foreach ($productos as $p): ?>
           <tr style="<?= !$p['Activo'] ? 'opacity: 0.5; background: rgba(255,255,255,0.02);' : '' ?>">
             <td><code><?= htmlspecialchars($p['CodigoBarras'] ?: 'SIN CÓDIGO') ?></code></td>
-            <td style="font-weight: 600; color: #fff;">
-              <?= htmlspecialchars($p['Nombre']) ?>
+            <td style="font-weight: 600;">
+              <div class="celda-prod">
+              <?= foto_producto_html($p, 'foto-prod--lista') ?>
+              <span><?= htmlspecialchars($p['Nombre']) ?>
               <?php if (!$p['Activo']): ?>
                 <span class="badge badge-danger" style="font-size: 0.65rem; padding: 0.15rem 0.3rem; margin-left: 0.4rem;">INACTIVO</span>
-              <?php endif; ?>
+              <?php endif; ?></span>
+              </div>
             </td>
             <td><?= htmlspecialchars($p['Categoria'] ?: 'General') ?></td>
-            <td style="font-weight: 600;"><?= $p['ControlaStock'] ? $p['Stock'] : '<span style="color: var(--text-muted);">—</span>' ?></td>
+            <td style="font-weight: 600;"><?= $p['ControlaStock'] ? formatCantidad($p['Stock']) : '<span style="color: var(--text-muted);">—</span>' ?></td>
             <td style="font-weight: 700; color: var(--success);"><?= formatCLP($p['PrecioVenta']) ?></td>
             <td>
               <?php if (!$p['Activo']): ?>
@@ -128,12 +131,29 @@
 
 <!-- Modal Nuevo/Editar Producto -->
 <div id="productModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center;">
-  <div style="background: var(--card-bg); border: 1px solid var(--border-dark); border-radius: 16px; width: 450px; padding: 1.75rem; box-shadow: var(--shadow-lg);">
+  <div style="background: var(--card-bg); border: 1px solid var(--border-dark); border-radius: 16px; width: 760px; max-width: 95vw; max-height: 94vh; overflow-y: auto; padding: 1.75rem; box-shadow: var(--shadow-lg);">
     <h2 id="modalTitle" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.25rem;">Agregar Nuevo Producto</h2>
     
-    <form method="POST" action="productos.php" style="display: flex; flex-direction: column; gap: 1rem;">
+    <form method="POST" action="productos.php" enctype="multipart/form-data" class="form-producto">
       <?= csrfField() ?>
       <input type="hidden" name="producto_id" id="prodIdInput" value="">
+      <input type="hidden" name="quitar_foto" id="prodQuitarFoto" value="">
+
+      <div class="foto-editor">
+        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">FOTO</span>
+        <label class="foto-editor__zona" id="fotoZona" for="prodFotoInput">
+          <img id="fotoPreview" alt="Foto del producto" hidden>
+          <span id="fotoVacia">
+            <i class="fa-solid fa-camera"></i>
+            <strong>Agregar foto</strong>
+            <small>Haz clic, arrastra una imagen aquí o pégala con Ctrl+V</small>
+          </span>
+        </label>
+        <input type="file" name="foto" id="prodFotoInput" accept="image/*" class="foto-editor__input">
+        <button type="button" id="btnQuitarFoto" class="btn btn-secondary" onclick="quitarFoto()" hidden><i class="fa-solid fa-trash-can"></i> Quitar foto</button>
+      </div>
+
+      <div class="form-producto__campos">
       
       <div>
         <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">CÓDIGO DE BARRAS</label>
@@ -199,11 +219,71 @@
         <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
         <button type="button" onclick="document.getElementById('productModal').style.display='none'" class="btn btn-secondary btn-block">Cancelar</button>
       </div>
+      </div>
     </form>
   </div>
 </div>
 
 <script>
+// ---------- Foto del producto ----------
+// Se reduce aquí a 600 px como máximo: una foto de celular de 5 MB queda en unos 60 KB.
+function mostrarFoto(src) {
+  const img = document.getElementById('fotoPreview');
+  img.hidden = !src;
+  if (src) img.src = src; else img.removeAttribute('src');
+  document.getElementById('fotoVacia').hidden = !!src;
+  document.getElementById('btnQuitarFoto').hidden = !src;
+}
+
+function reiniciarFoto(src) {
+  document.getElementById('prodFotoInput').value = '';
+  document.getElementById('prodQuitarFoto').value = '';
+  mostrarFoto(src || '');
+}
+
+function quitarFoto() {
+  document.getElementById('prodFotoInput').value = '';
+  document.getElementById('prodQuitarFoto').value = '1';
+  mostrarFoto('');
+}
+
+async function usarFoto(archivo) {
+  const input = document.getElementById('prodFotoInput');
+  try {
+    const bmp = await createImageBitmap(archivo);
+    const escala = Math.min(1, 600 / Math.max(bmp.width, bmp.height));
+    const lienzo = document.createElement('canvas');
+    lienzo.width = Math.max(1, Math.round(bmp.width * escala));
+    lienzo.height = Math.max(1, Math.round(bmp.height * escala));
+    const ctx = lienzo.getContext('2d');
+    ctx.fillStyle = '#fff'; // los PNG transparentes quedan sobre blanco
+    ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+    ctx.drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
+    const blob = await new Promise(ok => lienzo.toBlob(ok, 'image/jpeg', 0.85));
+    const dt = new DataTransfer();
+    dt.items.add(new File([blob], 'foto.jpg', { type: 'image/jpeg' }));
+    input.files = dt.files;
+    document.getElementById('prodQuitarFoto').value = '';
+    mostrarFoto(lienzo.toDataURL('image/jpeg', 0.85));
+  } catch (e) {
+    input.value = '';
+    toast('No se pudo leer esa imagen. Usa una foto JPG, PNG o WebP.', 'error');
+  }
+}
+
+document.getElementById('prodFotoInput').addEventListener('change', e => { if (e.target.files[0]) usarFoto(e.target.files[0]); });
+(function () {
+  const zona = document.getElementById('fotoZona');
+  ['dragenter', 'dragover'].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.add('es-destino'); }));
+  ['dragleave', 'drop'].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.remove('es-destino'); }));
+  zona.addEventListener('drop', e => { if (e.dataTransfer.files[0]) usarFoto(e.dataTransfer.files[0]); });
+  document.addEventListener('paste', e => {
+    if (document.getElementById('productModal').style.display !== 'flex') return;
+    const img = [...e.clipboardData.files].find(f => f.type.startsWith('image/'));
+    if (img) { e.preventDefault(); usarFoto(img); }
+  });
+})();
+
 function togglePluField() {
   const isPesable = document.getElementById('prodEsPesableInput').checked;
   const divPLU = document.getElementById('divProdPLU');
@@ -222,6 +302,7 @@ function togglePluField() {
 function abrirNuevoModal() {
   document.getElementById('modalTitle').textContent = 'Agregar Nuevo Producto';
   document.getElementById('prodIdInput').value = '';
+  reiniciarFoto('');
   document.getElementById('prodCodigoInput').value = '';
   document.getElementById('prodNombreInput').value = '';
   document.getElementById('prodCategoriaSelect').selectedIndex = 0;
@@ -247,6 +328,7 @@ function abrirNuevoModal() {
 function abrirEditarModal(p) {
   document.getElementById('modalTitle').textContent = 'Editar Producto';
   document.getElementById('prodIdInput').value = p.ProductoID;
+  reiniciarFoto(p.Imagen);
   document.getElementById('prodCodigoInput').value = p.CodigoBarras || '';
   document.getElementById('prodNombreInput').value = p.Nombre;
   document.getElementById('prodCategoriaSelect').value = p.CategoriaID;

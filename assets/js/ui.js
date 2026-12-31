@@ -134,3 +134,13 @@
     }, opts || {}, { withInput: true }));
   };
 })();
+
+// Foto de un producto; sin foto, un recuadro con sus iniciales y un color según la categoría.
+// Equivale a foto_producto_html() de includes/foto_producto.php.
+function fotoProducto(p, clase = '') {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  if (p.Imagen) return `<span class="foto-prod ${clase}"><img src="${esc(p.Imagen)}" alt="" loading="lazy"></span>`;
+  const ini = (String(p.Nombre || '').match(/[\p{L}\p{N}]+/gu) || []).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const tono = ((parseInt(p.CategoriaID) || 0) * 137) % 360;
+  return `<span class="foto-prod ${clase} foto-prod--vacia" style="--tono: ${tono}" aria-hidden="true">${esc(ini)}</span>`;
+}

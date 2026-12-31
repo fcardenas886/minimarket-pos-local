@@ -46,10 +46,20 @@ if ($codigo !== 0 || filesize($archivo) < 200) {
     exit(1);
 }
 
+// Las fotos de productos son archivos, no están en la base: se copian las que falten.
+$fotos = 0;
+$dirFotos = $dir . '/fotos_productos';
+foreach (glob(__DIR__ . '/../uploads/productos/p_*') ?: [] as $f) {
+    if (!is_dir($dirFotos)) @mkdir($dirFotos, 0777, true);
+    $copia = $dirFotos . '/' . basename($f);
+    if (!is_file($copia) && @copy($f, $copia)) $fotos++;
+}
+
 // Borrar respaldos antiguos.
 $borrados = 0;
 foreach (glob($dir . '/' . DB_NAME . '_*.sql.gz') as $f) {
     if (filemtime($f) < time() - $dias * 86400) { unlink($f); $borrados++; }
 }
 echo date('Y-m-d H:i:s') . ' Respaldo OK: ' . basename($archivo) . ' (' . round(filesize($archivo) / 1024) . " KB)"
+    . ($fotos ? ", $fotos fotos nuevas" : '')
     . ($borrados ? ", $borrados antiguos borrados" : '') . "\n";

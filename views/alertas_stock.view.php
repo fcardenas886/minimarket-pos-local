@@ -46,7 +46,7 @@
           ?>
           <tr>
             <td><code><?= htmlspecialchars($a['CodigoBarras'] ?: 'S/C') ?></code></td>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($a['Nombre']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($a['Nombre']) ?></td>
             <td style="font-weight: 700; color: var(--danger);"><?= $a['Stock'] ?></td>
             <td><?= $a['StockMinimo'] ?></td>
             <td>

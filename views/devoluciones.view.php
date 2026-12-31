@@ -55,7 +55,7 @@
               <td>#<?= $d['DevolucionID'] ?></td>
               <td><?= date('d/m/Y H:i', strtotime($d['FechaDevolucion'])) ?></td>
               <td><strong>#<?= $d['VentaID'] ?></strong></td>
-              <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($d['ItemsDevueltos'] ?: 'Devolución parcial') ?></td>
+              <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($d['ItemsDevueltos'] ?: 'Devolución parcial') ?></td>
               <td><span class="badge badge-warning"><?= htmlspecialchars($d['MetodoDevolucion']) ?></span></td>
               <td style="font-weight: 700; color: var(--danger);"><?= formatCLP($d['MontoDevuelto']) ?></td>
               <td style="color: var(--text-muted); font-size: 0.85rem;"><?= htmlspecialchars($d['Motivo']) ?></td>
@@ -88,7 +88,7 @@
         <?php else: ?>
           <?php foreach ($valesActivos as $v): ?>
             <tr>
-              <td style="font-family: monospace; font-weight: bold; color: #fff; font-size: 0.9rem;"><?= htmlspecialchars($v['CodigoVale']) ?></td>
+              <td style="font-family: monospace; font-weight: bold; color: var(--text-main); font-size: 0.9rem;"><?= htmlspecialchars($v['CodigoVale']) ?></td>
               <td style="text-align: right; color: var(--text-muted);"><?= formatCLP($v['MontoOriginal']) ?></td>
               <td style="text-align: right; font-weight: 700; color: var(--success);"><?= formatCLP($v['MontoDisponible']) ?></td>
               <td style="text-align: center;">
@@ -379,7 +379,7 @@ function renderGrillaDevolucion() {
     total += item.subtotal;
     return `
       <tr>
-        <td style="font-weight: 600; color: #fff;">${item.nombre}</td>
+        <td style="font-weight: 600; color: var(--text-main);">${item.nombre}</td>
         <td style="text-align: right;">${item.cantidad}</td>
         <td style="text-align: right; font-weight: bold; color: var(--danger);">${fmtDev(item.subtotal)}</td>
         <td style="text-align: center;">

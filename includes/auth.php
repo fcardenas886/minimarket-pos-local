@@ -32,8 +32,15 @@ function checkRole($allowedRoles = []) {
     }
 }
 
+require_once __DIR__ . '/foto_producto.php';
+
 function formatCLP($monto) {
     return '$' . number_format((float)$monto, 0, ',', '.');
+}
+
+/** Cantidad sin ceros de más: 42.000 -> 42, 1.250 -> 1,25 */
+function formatCantidad($n): string {
+    return rtrim(rtrim(number_format((float)$n, 3, ',', '.'), '0'), ',');
 }
 
 function csrfToken() {

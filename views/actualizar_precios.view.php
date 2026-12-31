@@ -138,7 +138,7 @@
   <div style="display: flex; align-items: center; gap: 1.5rem;">
     <div>
       <span style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Total Ítems</span>
-      <strong id="barTotalItems" style="font-size: 1.25rem; color: #fff;">0</strong>
+      <strong id="barTotalItems" style="font-size: 1.25rem; color: var(--text-main);">0</strong>
     </div>
     <div style="border-left: 1px solid var(--border-dark); padding-left: 1.5rem;">
       <span style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Modificados</span>
@@ -368,7 +368,7 @@ async function buscarDropdown(q) {
            style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center;"
            onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">
         <div>
-          <strong style="color: #fff; font-size: 0.88rem;">${escapeHtml(p.Nombre)}</strong>
+          <strong style="color: var(--text-main); font-size: 0.88rem;">${escapeHtml(p.Nombre)}</strong>
           <div style="font-size: 0.75rem; color: var(--text-muted);">${p.CodigoBarras || 'Sin código'} &bull; ${p.CategoriaNombre || 'General'}</div>
         </div>
         <div style="text-align: right;">
@@ -750,7 +750,7 @@ function abrirModalPacks(productoId) {
       return `
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-dark); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
           <div>
-            <strong style="color: #fff; font-size: 0.95rem;">${escapeHtml(pk.Descripcion)}</strong>
+            <strong style="color: var(--text-main); font-size: 0.95rem;">${escapeHtml(pk.Descripcion)}</strong>
             <div style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">
               Código: ${escapeHtml(pk.CodigoBarras)} &bull; Contiene: ${pk.Cantidad} unid.
             </div>

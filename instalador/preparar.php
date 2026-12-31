@@ -59,7 +59,9 @@ mkdir($destino, 0777, true);
 $excluirApp = function (string $r, bool $esDir): bool {
     $fuera = ['.git', '.claude', '.vscode', '.idea', 'tools', 'instalador', 'node_modules',
               '.env', 'DOCUMENTACION_TECNICA.md', 'config/licencia.lic', 'config/instalado.lock',
-              'config/clave_cifrado.key', 'config/eboleta_sesion.json'];
+              'config/clave_cifrado.key', 'config/eboleta_sesion.json',
+              // Material del proveedor: no va al equipo del cliente.
+              'publicidad', 'docs', 'publicar.bat', 'scripts/publicar.php', 'version.json', '.gitignore'];
     if (in_array($r, $fuera, true)) return true;
     if (preg_match('/\.(stackdump|bak|log)$/i', $r)) return true;
     if (preg_match('#^config/licencia\.lic#', $r)) return true;

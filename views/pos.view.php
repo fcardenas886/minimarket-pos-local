@@ -2,7 +2,7 @@
 <div style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); z-index: 2000; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 2rem;">
   <div style="background: var(--card-bg); border: 1px solid var(--border-dark); padding: 3.5rem 3rem; border-radius: 16px; box-shadow: var(--shadow-lg); max-width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
     <i class="fa-solid fa-cash-register" style="font-size: 4rem; color: var(--warning); margin-bottom: 1.5rem;"></i>
-    <h2 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 1rem;">Caja Registradora Cerrada</h2>
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem;">Caja Registradora Cerrada</h2>
     <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.5;">
       Debes iniciar o abrir tu turno de caja registradora antes de poder procesar ventas en el sistema.
     </p>
@@ -101,7 +101,7 @@
         <button type="button" onclick="abrirModalConsultaPrecios()" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.45rem 0.85rem; display: flex; align-items: center; gap: 0.4rem; border-radius: 6px; border: 1px solid var(--border-dark);">
           <i class="fa-solid fa-magnifying-glass-dollar" style="color: #fbbf24;"></i> Consultar Precio
         </button>
-        <a href="caja.php" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.45rem 0.85rem; display: flex; align-items: center; gap: 0.4rem; border-radius: 6px; border: 1px solid var(--border-dark); text-decoration: none; color: #fff;">
+        <a href="caja.php" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.45rem 0.85rem; display: flex; align-items: center; gap: 0.4rem; border-radius: 6px; border: 1px solid var(--border-dark); text-decoration: none; color: var(--text-main);">
           <i class="fa-solid fa-cash-register" style="color: #34d399;"></i> Cuadratura / Cierre Caja
         </a>
       </div>
@@ -151,7 +151,7 @@
       <div class="cart-table-wrapper" id="cartTableWrapper">
         <div id="cartTableEmpty" class="cart-empty" style="padding: 4rem 2rem;">
           <i class="fa-solid fa-barcode" style="font-size: 4rem; color: var(--primary); opacity: 0.5; margin-bottom: 1rem;"></i>
-          <h3 style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">Caja Lista para Escanear</h3>
+          <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">Caja Lista para Escanear</h3>
           <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 440px; margin: 0 auto;">
             Usa el lector de código de barras o escribe el código / PLU en la barra superior para registrar artículos.
           </p>
@@ -179,7 +179,7 @@
         <div style="display: flex; align-items: center; gap: 2rem;">
           <div style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">
             <i class="fa-solid fa-boxes-stacked" style="color: var(--primary);"></i>
-            <span id="superItemCount" style="color: #fff; font-weight: 700;">0 productos</span> en esta venta
+            <span id="superItemCount" style="color: var(--text-main); font-weight: 700;">0 productos</span> en esta venta
           </div>
           <div class="super-totals-display">
             <span class="super-total-label">TOTAL A COBRAR:</span>
@@ -199,7 +199,7 @@
       <div class="cart-header">
         <div style="display: flex; align-items: center; gap: 0.5rem;">
           <i class="fa-solid fa-cart-shopping" style="color: var(--primary);"></i>
-          <h2 style="font-size: 1.1rem; font-weight: 600;">Carrito de Compra</h2>
+          <h2 style="font-size: 1.1rem; font-weight: 600; white-space: nowrap;">Carrito</h2>
         </div>
         <div style="display: flex; gap: 0.4rem;">
           <button type="button" onclick="bloquearCaja()" class="btn btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.8rem; color: #a78bfa;" title="Bloquear caja temporalmente (Alt+L o F9)">
@@ -490,7 +490,7 @@
   }
   .zone-tab-btn.active, .zone-tab-btn:hover {
     background: var(--primary, #4f46e5);
-    color: #fff;
+    color: var(--sobre-primario);
     border-color: var(--primary, #4f46e5);
   }
 
@@ -615,7 +615,7 @@
       <div style="display: flex; align-items: center; gap: 0.8rem;">
         <i class="fa-solid fa-utensils" style="color: #f59e0b; font-size: 1.4rem;"></i>
         <div>
-          <h2 style="font-size: 1.15rem; font-weight: 700; margin: 0; color: #fff;">Centro de Mesas y Pedidos</h2>
+          <h2 style="font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--text-main);">Centro de Mesas y Pedidos</h2>
           <span style="font-size: 0.8rem; color: var(--text-muted);">Visor de comandas, pre-cuenta, división y cobro en caja</span>
         </div>
       </div>
@@ -656,7 +656,7 @@
         <!-- Estado Vacío -->
         <div id="mesaDetailEmpty" class="detail-empty-state">
           <i class="fa-solid fa-chair" style="font-size: 3.5rem; opacity: 0.25; margin-bottom: 0.75rem;"></i>
-          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.35rem; color: #fff;">Visor de Pedidos de Mesa</h3>
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">Visor de Pedidos de Mesa</h3>
           <p style="font-size: 0.85rem; max-width: 280px; margin: 0;">Selecciona una mesa ocupada para consultar qué pidieron, imprimir pre-cuenta, dividir cuenta o cobrar en caja.</p>
         </div>
 
@@ -684,7 +684,7 @@
       <span style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.4rem;">Número de Personas:</span>
       <div style="display: inline-flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.5); padding: 0.35rem 0.75rem; border-radius: 12px; border: 1px solid var(--border-dark);">
         <button type="button" class="btn btn-secondary" onclick="ajustarPartesDivision(-1)" style="width: 38px; height: 38px; font-size: 1.2rem; font-weight: bold; border-radius: 8px;">−</button>
-        <span id="dividirNumPartes" style="font-size: 1.5rem; font-weight: 800; min-width: 40px; color: #fff;">2</span>
+        <span id="dividirNumPartes" style="font-size: 1.5rem; font-weight: 800; min-width: 40px; color: var(--text-main);">2</span>
         <button type="button" class="btn btn-secondary" onclick="ajustarPartesDivision(1)" style="width: 38px; height: 38px; font-size: 1.2rem; font-weight: bold; border-radius: 8px;">+</button>
       </div>
       <div style="display: flex; justify-content: center; gap: 0.35rem; margin-top: 0.6rem;">
@@ -738,7 +738,7 @@
       <button onclick="cerrarModalCambiarMesa()" class="btn btn-secondary" style="padding: 0.25rem 0.55rem;">&times;</button>
     </div>
     <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
-      Trasladar la cuenta activa de <strong id="cambiarOrigenNombre" style="color: #fff;"></strong> a una mesa vacía:
+      Trasladar la cuenta activa de <strong id="cambiarOrigenNombre" style="color: var(--text-main);"></strong> a una mesa vacía:
     </p>
     <div style="margin-bottom: 1.25rem;">
       <label style="font-size: 0.82rem; font-weight: 600; display: block; margin-bottom: 0.35rem; color: var(--text-muted);">Mesa Destino (Disponibles):</label>
@@ -769,7 +769,7 @@
     </div>
     <div id="previewProdMesaElegido" style="display: none; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.75rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-        <strong id="previewNombreProdMesa" style="color: #fff; font-size: 0.95rem;"></strong>
+        <strong id="previewNombreProdMesa" style="color: var(--text-main); font-size: 0.95rem;"></strong>
         <span id="previewPrecioProdMesa" style="color: #38bdf8; font-weight: 700;"></span>
       </div>
       <div style="display: flex; gap: 0.75rem; align-items: center;">
@@ -995,7 +995,7 @@ async function ejecutarConsultaPrecio() {
       return `
         <div style="background: rgba(15,23,42,0.4); border: 1px solid var(--border-dark); padding: 0.75rem 1rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
           <div>
-            <div style="font-weight: 700; color: #fff; font-size: 0.95rem;">${p.Nombre}</div>
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">${p.Nombre}</div>
             <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">Código: ${p.CodigoBarras}</div>
             ${promoHtml}
           </div>
@@ -1035,7 +1035,7 @@ async function ejecutarConsultaPrecio() {
           <i class="fa-solid fa-user"></i>
         </div>
         <div style="text-align: left;">
-          <div style="font-weight: 700; color: #fff; font-size: 0.95rem;">
+          <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
             <?= htmlspecialchars($user['nombre'] ?? 'Cajero') ?>
           </div>
           <div style="font-size: 0.75rem; color: var(--text-muted);">

@@ -33,7 +33,7 @@
       <?php foreach ($categorias as $cat): ?>
         <tr>
           <td>#<?= $cat['CategoriaID'] ?></td>
-          <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($cat['Nombre']) ?></td>
+          <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($cat['Nombre']) ?></td>
           <td style="color: var(--text-muted); font-size: 0.85rem;"><?= htmlspecialchars($cat['Descripcion'] ?: 'Sin descripción') ?></td>
           <td><span class="badge badge-success"><?= $cat['TotalProductos'] ?> productos</span></td>
         </tr>

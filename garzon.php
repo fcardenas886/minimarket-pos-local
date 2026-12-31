@@ -50,6 +50,7 @@ try {
   input[type=search], input[type=text] { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; }
   .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
   .prod { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 12px; padding: 12px; text-align: left; font: inherit; min-height: 64px; }
+  .prod img { display: block; width: 100%; height: 84px; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 8px; }
   .prod span { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
   .nuevo { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
   .qty { display: flex; align-items: center; gap: 6px; }
@@ -283,7 +284,7 @@ try {
     function pintarProductos() {
       const q = $('buscar').value.trim().toLowerCase();
       const lista = productos.filter(p => (!categoria || p.Categoria === categoria) && (!q || p.Nombre.toLowerCase().includes(q))).slice(0, 80);
-      $('productos').innerHTML = lista.map(p => `<button class="prod" onclick="agregar(${p.ProductoID})">${esc(p.Nombre)}<span>${fmt(p.PrecioVenta)}</span></button>`).join('')
+      $('productos').innerHTML = lista.map(p => `<button class="prod" onclick="agregar(${p.ProductoID})">${p.Imagen ? `<img src="${esc(p.Imagen)}" alt="" loading="lazy">` : ''}${esc(p.Nombre)}<span>${fmt(p.PrecioVenta)}</span></button>`).join('')
         || '<p class="muted">Sin resultados.</p>';
     }
     function agregar(id) {

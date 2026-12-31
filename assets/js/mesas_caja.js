@@ -793,6 +793,7 @@
         ControlaStock: (i.ControlaStock !== undefined && i.ControlaStock !== null) ? (parseInt(i.ControlaStock) === 1) : true,
         EsPesable: i.EsPesable,
         CategoriaID: i.CategoriaID,
+        Imagen: i.Imagen || null,
         cantidad: parseFloat(i.Cantidad),
       }));
       cotizacionActiva = null;

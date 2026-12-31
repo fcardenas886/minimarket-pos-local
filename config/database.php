@@ -1,11 +1,18 @@
 <?php
 // Version de la app: unica fuente de verdad, para que login y footer nunca queden desincronizados.
 // El instalador (instalador/compilar.php) toma la versión de aquí: no se escribe en otro lado.
-define('APP_VERSION', 'v4.3.0');
+define('APP_VERSION', 'v4.4.0');
 
 // Novedades reales por versión, para la pantalla de bienvenida y el módulo "Acerca de".
 // Registra la cronología completa de la evolución del sistema desde su inicio.
 define('APP_CHANGELOG', [
+    'v4.4.0' => [
+        'Fotos de productos: agrégalas con un clic, arrastrándolas o pegándolas con Ctrl+V. Se ven en la caja, el catálogo, la consulta de precios y el pedido del garzón.',
+        'Los productos sin foto muestran sus iniciales con un color por categoría, para ubicarlos más rápido.',
+        'Página de inicio nueva: ventas del día y de la semana, ticket promedio, productos más vendidos y boletas pendientes de enviar al SII.',
+        'Diseño renovado en modo claro y oscuro, y el color elegido en Ajustes ahora se aplica en todo el sistema.',
+        'El respaldo diario incluye las fotos de los productos.',
+    ],
     'v4.3.0' => [
         'Centro de Control y Visor de Mesas en Caja POS (F8): consulta rápida de pedidos de mesas, productos en cocina, garzón y tiempos sin vaciar el carrito de caja.',
         'Emisión e Impresión de Pre-Cuenta Térmica (Ley 20.918): ticket no fiscal en 80mm/58mm con consumo, subtotal y 10% sugerido de propina voluntaria.',

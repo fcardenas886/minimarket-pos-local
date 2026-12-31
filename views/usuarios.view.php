@@ -40,7 +40,7 @@
       <?php foreach ($usuarios as $u): ?>
         <tr>
           <td>#<?= $u['UsuarioID'] ?></td>
-          <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($u['Nombre']) ?></td>
+          <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($u['Nombre']) ?></td>
           <td><code><?= htmlspecialchars($u['NombreUsuario']) ?></code></td>
           <td><span class="badge badge-warning"><?= htmlspecialchars($u['Rol']) ?></span></td>
           <td>

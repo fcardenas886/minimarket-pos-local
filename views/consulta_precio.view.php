@@ -13,18 +13,19 @@
     </div>
 
     <!-- Card de Resultado Grande -->
-    <div id="resultadoPrecioCard" style="display: none; background: rgba(15,23,42,0.8); border: 2px solid var(--primary); border-radius: 16px; padding: 2rem;">
-      <div id="resNombre" style="font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;"></div>
+    <div id="resultadoPrecioCard" style="display: none; background: var(--relleno); border: 2px solid var(--primary); border-radius: 16px; padding: 2rem;">
+      <div id="resFoto"></div>
+      <div id="resNombre" style="font-size: 1.75rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;"></div>
       <div id="resCodigo" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;"></div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: rgba(0,0,0,0.3); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--card-bg); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem;">
         <div>
           <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">PRECIO DE VENTA</span>
           <div id="resPrecio" style="font-size: 2.5rem; font-weight: 800; color: var(--success); font-family: monospace;"></div>
         </div>
         <div>
           <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">STOCK DISPONIBLE</span>
-          <div id="resStock" style="font-size: 2.5rem; font-weight: 800; color: #fff; font-family: monospace;"></div>
+          <div id="resStock" style="font-size: 2.5rem; font-weight: 800; color: var(--text-main); font-family: monospace;"></div>
         </div>
       </div>
 
@@ -56,13 +57,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (data.success && data.productos.length > 0) {
         const p = data.productos[0];
+        document.getElementById('resFoto').innerHTML = p.Imagen ? fotoProducto(p, 'foto-prod--grande') : '';
         document.getElementById('resNombre').textContent = p.Nombre;
         document.getElementById('resCodigo').textContent = p.CodigoBarras ? 'CÓDIGO: ' + p.CodigoBarras : 'SIN CÓDIGO BARRAS';
         document.getElementById('resPrecio').textContent = `$${new Intl.NumberFormat('es-CL').format(p.PrecioVenta)}`;
-        document.getElementById('resStock').textContent = `${p.Stock} ${p.UnidadMedida}`;
+        document.getElementById('resStock').textContent = parseInt(p.ControlaStock) === 0 ? 'Sin límite' : `${(parseFloat(p.Stock) || 0).toLocaleString('es-CL', { maximumFractionDigits: 3 })} ${p.UnidadMedida}`;
         
         const badge = document.getElementById('resBadgeStock');
-        if (parseFloat(p.Stock) <= 0) {
+        if (parseInt(p.ControlaStock) === 0) {
+          badge.innerHTML = '';
+        } else if (parseFloat(p.Stock) <= 0) {
           badge.innerHTML = '<span class="badge badge-danger" style="font-size: 1rem; padding: 0.4rem 1rem;">SIN STOCK</span>';
         } else if (parseFloat(p.Stock) <= parseFloat(p.StockMinimo)) {
           badge.innerHTML = '<span class="badge badge-warning" style="font-size: 1rem; padding: 0.4rem 1rem;">STOCK CRÍTICO</span>';

@@ -63,7 +63,7 @@
             $margen = $row['TotalVentas'] > 0 ? round(($row['UtilidadEstimada'] / $row['TotalVentas']) * 100, 1) : 0;
           ?>
           <tr>
-            <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($row['Producto']) ?></td>
+            <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($row['Producto']) ?></td>
             <td><?= htmlspecialchars($row['Categoria'] ?: 'General') ?></td>
             <td><strong><?= $row['CantidadVendida'] ?></strong> u</td>
             <td><?= formatCLP($row['TotalVentas']) ?></td>

@@ -39,7 +39,7 @@
       <?php foreach ($cajas as $cj): ?>
         <tr>
           <td>#<?= $cj['CajaID'] ?></td>
-          <td style="font-weight: 600; color: #fff;"><?= htmlspecialchars($cj['Nombre']) ?></td>
+          <td style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($cj['Nombre']) ?></td>
           <td><span class="badge badge-warning"><?= $cj['TotalTurnos'] ?> turnos</span></td>
           <td>
             <span class="badge <?= $cj['Activa'] ? 'badge-success' : 'badge-danger' ?>">

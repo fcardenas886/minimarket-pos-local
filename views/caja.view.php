@@ -37,7 +37,7 @@
           <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-dark); padding-top: 0.4rem; margin-top: 0.4rem;">
             <span>Efectivo Esperado:</span> <strong><?= formatCLP($reporteCierre['efectivo_esperado']) ?></strong>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 1rem; color: #fff; font-weight: bold; margin-top: 0.4rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 1rem; color: var(--text-main); font-weight: bold; margin-top: 0.4rem;">
             <span>Efectivo Real Contado:</span> <span><?= formatCLP($reporteCierre['MontoCierreEfectivo']) ?></span>
           </div>
           <div style="display: flex; justify-content: space-between; font-size: 0.9rem; border-top: 1px dashed var(--border-dark); padding-top: 0.3rem;">
@@ -82,7 +82,7 @@
           </div>
           <?php endif; ?>
 
-          <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-dark); padding-top: 0.5rem; margin-top: 0.5rem; font-size: 1.15rem; font-weight: bold; color: #fff;">
+          <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-dark); padding-top: 0.5rem; margin-top: 0.5rem; font-size: 1.15rem; font-weight: bold; color: var(--text-main);">
             <span>Diferencia Neta Global:</span>
             <?php if ($reporteCierre['diferencia_neta'] == 0): ?>
               <span style="color: var(--success);">Cuadrado ($0)</span>
@@ -216,7 +216,7 @@
     <!-- Aviso de Arqueo Ciego -->
     <?php if ($turnoActivo): ?>
       <div style="background: rgba(79, 70, 229, 0.15); border: 1px solid var(--primary); border-radius: 12px; padding: 1.25rem; font-size: 0.9rem; color: #a5b4fc;">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff;"><i class="fa-solid fa-eye-slash"></i> Modalidad Arqueo Ciego Activa</h3>
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main);"><i class="fa-solid fa-eye-slash"></i> Modalidad Arqueo Ciego Activa</h3>
         <p>Los totales de ventas, efectivo acumulado y diferencias de caja permanecen ocultos mientras el turno está abierto para garantizar un arqueo transparente. Se calculará el descuadre automáticamente una vez que cierres el turno.</p>
       </div>
     <?php endif; ?>
@@ -569,7 +569,7 @@ async function verDetalleTurno(id) {
             <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-dark); padding-top: 0.4rem; font-weight: bold; margin-top: 0.25rem;">
               <span>Esperado:</span> <strong>${fmt(c.EfectivoEsperado)}</strong>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #fff; font-weight: bold; align-items: center;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--text-main); font-weight: bold; align-items: center;">
               <span>Real Contado:</span> ${realContadoHtml}
             </div>
             <div style="display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: bold; border-top: 1px dashed var(--border-dark); padding-top: 0.4rem; margin-top: 0.25rem;">
@@ -605,7 +605,7 @@ async function verDetalleTurno(id) {
         </div>
       </div>
 
-      <div style="border-top: 1px dashed var(--border-dark); padding-top: 0.5rem; display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: bold; color: #fff;">
+      <div style="border-top: 1px dashed var(--border-dark); padding-top: 0.5rem; display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: bold; color: var(--text-main);">
         <span>Diferencia Neta Global:</span>
         <span>${diffNetaHtml}</span>
       </div>

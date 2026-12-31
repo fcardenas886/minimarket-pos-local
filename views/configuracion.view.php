@@ -380,7 +380,7 @@
             <?php foreach ($terminales as $t): ?>
               <tr>
                 <td>#<?= $t['TerminalID'] ?></td>
-                <td style="font-weight: 600; color: #fff;"><code><?= htmlspecialchars($t['NombreEquipo']) ?></code></td>
+                <td style="font-weight: 600; color: var(--text-main);"><code><?= htmlspecialchars($t['NombreEquipo']) ?></code></td>
                 <td><?= htmlspecialchars($t['CajaName']) ?></td>
                 <td><span class="badge badge-success">Activo</span></td>
                 <td>
@@ -705,7 +705,7 @@
       <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border-dark); padding: 1.25rem; border-radius: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
           <div style="flex: 1;">
-            <label style="font-size: 0.95rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <label style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
               <i class="fa-solid fa-ban" style="color: var(--danger);"></i> Cancelar Venta en Curso (Vaciar Carrito)
             </label>
             <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0; line-height: 1.4;">
@@ -725,7 +725,7 @@
       <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border-dark); padding: 1.25rem; border-radius: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
           <div style="flex: 1;">
-            <label style="font-size: 0.95rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <label style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
               <i class="fa-solid fa-trash-can" style="color: #f59e0b;"></i> Eliminar Producto del Carrito
             </label>
             <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0; line-height: 1.4;">
@@ -745,7 +745,7 @@
       <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border-dark); padding: 1.25rem; border-radius: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
           <div style="flex: 1;">
-            <label style="font-size: 0.95rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <label style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
               <i class="fa-solid fa-percent" style="color: #34d399;"></i> Descuento Máximo en Caja sin Supervisor (%)
             </label>
             <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0; line-height: 1.4;">
@@ -755,7 +755,7 @@
           <div style="width: 200px; flex-shrink: 0;">
             <div style="display: flex; align-items: center; gap: 0.5rem;">
               <input type="number" name="config[POS_DESCUENTO_MAX_PORC]" class="form-control" min="0" max="100" step="1" value="<?= htmlspecialchars($config['POS_DESCUENTO_MAX_PORC'] ?? '5') ?>" style="font-size: 1.1rem; font-weight: 700; text-align: center;" required>
-              <span style="font-weight: 700; font-size: 1.1rem; color: #fff;">%</span>
+              <span style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);">%</span>
             </div>
             <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 0.25rem; text-align: center;">0 = Siempre pide clave</span>
           </div>
